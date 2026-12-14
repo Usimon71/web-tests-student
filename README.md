@@ -56,6 +56,24 @@ npm run report
 
 При падении Playwright сохраняет screenshot и trace в test-results. В HTML-отчёте можно открыть trace; локально его также можно посмотреть командой `npx playwright show-trace`, указав путь к trace.zip. Результаты запусков и данные сессии исключены из Git.
 
+## Лабораторная работа
+
+После установки зависимостей скопируйте `.env.example` в `.env` и заполните `E2E_USER_EMAIL` и `E2E_USER_PASSWORD` данными учебного аккаунта Testboard.
+
+Чтобы запустить один сценарий, укажите его название через `-g`.
+
+```bash
+npx playwright test tests/create -g "Публикация видна в профиле, поиске и карточке"
+```
+
+Команды ниже запускают каждый тест лабораторной трижды, затем весь проект и открывают HTML-отчёт последнего прогона.
+
+```bash
+npx playwright test tests/create tests/favorites --repeat-each=3
+npx playwright test
+npx playwright show-report
+```
+
 ## Первая практика
 
 В [tests/empty-login.spec.js](tests/empty-login.spec.js) реализуйте **один test()**:
